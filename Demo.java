@@ -292,4 +292,57 @@ class Demo{
 				break;
 		}
 	}
+	
+	//Add Student
+    public static void addStudent(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-----------------------------------------------------------------");
+		System.out.println("|\t\t\tAdd Student\t\t\t\t|");
+		System.out.println("-----------------------------------------------------------------\n");
+		
+		System.out.print("Enter Batch Number (Student Should be added): ");
+		int batchNo = input.nextInt();
+		
+		if(checkBatchStatus(batchNo)){
+			System.out.print("\nEnter Student NIC: ");
+			String nic = input.next();
+			if(checkNIC(nic)){
+				System.out.print("\nEnter Student Name: ");
+				input.nextLine();
+				String stName = input.nextLine();
+				
+				System.out.print("\nEnter Lecturer Mode (1-PHYSICAL 0-ONLINE): ");
+				int mode = input.nextInt();
+				
+				String regNo = generateRegNo(batchNo, mode);
+				
+				extendArray();
+				
+				//add new data
+				regNoArray[regNoArray.length-1] = regNo;
+				nicArray[nicArray.length-1] = nic;
+				nameArray[nameArray.length-1] = stName;
+				prfArray[prfArray.length-1] = -2;
+				dbmsArray[dbmsArray.length-1] = -2;
+				
+				System.out.println("\n\tStudent Registration No - "+regNo);
+				System.out.println("\nStudent was successfully added to the system.");
+			}else{
+				System.out.println("\n\tThis student is already added to the system.");
+			}
+		}else{
+			System.out.println("\n\n\tStudent cannot be added to this batch because enrollment is closed.");
+		}
+		System.out.print("\nDo you want to add student to another Batch (Y/N): ");
+		char c = input.next().charAt(0);
+		if (c == 'Y' || c == 'y') {
+			clearConsole();
+			addStudent();
+		}else if (c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
