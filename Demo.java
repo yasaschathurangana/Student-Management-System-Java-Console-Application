@@ -345,4 +345,16 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//Check batch Status
+	public static boolean checkBatchStatus(int batchNo){
+		for(int i = 0; i < batchNameArray.length; i++){
+			if(batchNameArray[i] == batchNo){
+				if(batchStatusArray[i] == ENROLLMENTOPEN){
+					return true;
+				}
+			}
+		}
+		return false;
+	}
 }
