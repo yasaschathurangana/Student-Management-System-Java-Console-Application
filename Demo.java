@@ -253,4 +253,16 @@ class Demo{
             }
         } while (true);
 	}
+	
+	// Student Management
+    public static void studentManagement() {
+        System.out.println("-----------------------------------------------------------------");
+        System.out.println("|\t\t\tStudent Management\t\t\t|");
+        System.out.println("-----------------------------------------------------------------\n");
+        System.out.println("[1] Add Student");
+        System.out.println("\n[2] Update Student ");
+        System.out.println("\n[3] View Student Profile");
+        System.out.println("\n[4] Delete Student Profile");
+        System.out.println("\n[5] Exit");
+	}
 }
