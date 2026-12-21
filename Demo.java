@@ -224,5 +224,33 @@ class Demo{
         System.out.println("\n[4] Report Generator");
         System.out.println("\n[5] Exit");
         
+        Scanner input = new Scanner(System.in);
+        do {
+
+            System.out.print("\nEnter an option to continue > ");
+            int option = input.nextInt();
+
+            switch (option) {
+                case 1:
+                    clearConsole();
+                    studentManagement();
+                    break;
+                case 2:
+                    clearConsole();
+                    batchManagement();
+                    break;
+                case 3:
+                    clearConsole();
+                    gradeManagement();
+                    break;
+                case 4:
+                    clearConsole();
+                    reportGenerator();
+                    break;
+                case 5:
+                    exit();
+                    break;
+            }
+        } while (true);
 	}
 }
