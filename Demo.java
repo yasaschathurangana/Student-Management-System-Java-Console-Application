@@ -489,4 +489,14 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//search student registration No
+	public static int searchRegNo(String regNo){
+		for(int i = 0; i < regNoArray.length; i++){
+			if(regNoArray[i].equals(regNo)){
+				return i;
+			}
+		}
+		return -1;
+	}
 }
