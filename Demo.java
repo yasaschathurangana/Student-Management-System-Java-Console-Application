@@ -212,4 +212,17 @@ class Demo{
         System.out.println("\n\t\tYou left the program...\n");
         System.exit(0);
     }
+    
+    // home page
+    public static void homePage() {
+        System.out.println("-----------------------------------------------------------------");
+        System.out.println("|\t\t\tiCET Student Management System\t\t|");
+        System.out.println("-----------------------------------------------------------------\n");
+        System.out.println("[1] Student Management");
+        System.out.println("\n[2] Batch Management ");
+        System.out.println("\n[3] Grade Management");
+        System.out.println("\n[4] Report Generator");
+        System.out.println("\n[5] Exit");
+        
+	}
 }
