@@ -499,4 +499,35 @@ class Demo{
 		}
 		return -1;
 	}
+	
+	//View Student Profile
+    public static void viewStudentProfile(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-----------------------------------------------------------------");
+		System.out.println("|\t\t\tView Student's Profile\t\t\t|");
+		System.out.println("-----------------------------------------------------------------\n");
+		
+		System.out.print("Enter Student Registration No: ");
+		String regNo = input.next();
+		
+		int index = searchRegNo(regNo);
+		
+		if(index == -1){
+			System.out.println("\n\tThis student does not exist in the system.");
+		}else{
+			printStudentFullDeatils(index, regNo);
+		}
+		
+		System.out.print("\nDo you want to search another student details (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			viewStudentProfile();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();	
+		}
+	}
 }
