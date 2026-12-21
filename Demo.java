@@ -410,4 +410,83 @@ class Demo{
 		prfArray = tempPrfMarks;
 		dbmsArray = tempDbmsMarks;
 	}
+	
+	//Update Student
+    public static void updateStudent(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-----------------------------------------------------------------");
+		System.out.println("|\t\t\tUpdate Student\t\t\t\t|");
+		System.out.println("-----------------------------------------------------------------\n");
+		
+		System.out.print("Enter Student Registraton No: ");
+		String regNo = input.next();
+		
+		int index = searchRegNo(regNo);
+		
+		if(index == -1){
+			System.out.println("\tThis student not exist in the system.");
+		}else{
+			System.out.println("\n\tStudent Name	: "+nameArray[index]);
+			System.out.println("\tStudent NIC	: "+nicArray[index]);
+			
+			System.out.println("\nWhat do you want to update ?");
+			System.out.println("\t(01) Student Name");
+			System.out.println("\t(02) Student NIC");
+			
+			System.out.print("\nEnter your option - ");
+			int option = input.nextInt();
+			
+			switch(option){
+				case 1:
+					System.out.println("\nStudent Name Update");
+					System.out.println("=======================");
+					
+					System.out.println("\nRegistration No	:"+regNo);
+					System.out.println("Student nic	:"+nicArray[index]);
+					System.out.println("Student Current Name	:"+nameArray[index]);
+					
+					System.out.print("\nEnter student name to update - ");
+					input.nextLine();
+					String newName = input.nextLine();
+					
+					nameArray[index] = newName;
+					
+					System.out.println("\n\n\tStudet name updated successfully...");
+					break;
+					
+				case 2:
+					System.out.println("\nStudent NIC Update");
+					System.out.println("=======================");
+					
+					System.out.println("\nRegistration No		:"+regNo);
+					System.out.println("Student Name		:"+nameArray[index]);
+					System.out.println("Student Current NIC	:"+nicArray[index]);
+					
+					System.out.print("\nEnter student NIC to update - ");
+					input.nextLine();
+					String newNIC = input.nextLine();
+					
+					if(checkNIC(newNIC)){
+						
+						nicArray[index] = newNIC;
+						
+						System.out.println("\n\tStudent NIC updated successfully...");
+					}else{
+						System.out.println("\n\tThis student is already added to the system...");
+					}
+			}
+		}
+		
+		System.out.print("\nDo you want to Update another Student details (Y/N): ");
+		char c = input.next().charAt(0);
+		if (c == 'Y' || c == 'y') {
+			clearConsole();
+			updateStudent();
+		}else if (c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
