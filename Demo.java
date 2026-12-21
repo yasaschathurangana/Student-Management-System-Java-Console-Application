@@ -264,5 +264,32 @@ class Demo{
         System.out.println("\n[3] View Student Profile");
         System.out.println("\n[4] Delete Student Profile");
         System.out.println("\n[5] Exit");
+        
+        Scanner input = new Scanner(System.in);
+        
+        System.out.print("\nEnter an option to continue > ");
+        int option = input.nextInt();
+        
+        switch (option) {
+			case 1:
+				clearConsole();
+				addStudent();
+				break;
+			case 2:
+				clearConsole();
+				updateStudent();
+				break;
+			case 3:
+				clearConsole();
+				viewStudentProfile();
+				break;
+			case 4:
+				clearConsole();
+				deleteStudentProfile();
+				break;
+			case 5:
+				exit();
+				break;
+		}
 	}
 }
