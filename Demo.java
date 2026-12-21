@@ -387,4 +387,27 @@ class Demo{
 		String regNo = prefix + "24" + batchNo + String.format("%03d",count + 1);
 		return regNo;
 	}
+	
+	//extend array
+	public static void extendArray(){
+		String [] tempRegNoArray = new String[regNoArray.length+1];
+		String [] tempNicArray = new String[nicArray.length+1];
+		String [] tempNameArray = new String[nameArray.length+1];
+		int [] tempPrfMarks = new int[prfArray.length+1];
+		int [] tempDbmsMarks = new int[dbmsArray.length+1];		
+		
+		for(int i = 0; i<regNoArray.length; i++){
+			tempRegNoArray[i]=regNoArray[i];
+			tempNicArray[i]=nicArray[i];
+			tempNameArray[i]=nameArray[i];
+			tempPrfMarks[i]=prfArray[i];
+			tempDbmsMarks[i]=dbmsArray[i];
+		}
+		
+		regNoArray=tempRegNoArray;
+		nicArray = tempNicArray;
+		nameArray = tempNameArray;
+		prfArray = tempPrfMarks;
+		dbmsArray = tempDbmsMarks;
+	}
 }
