@@ -367,4 +367,24 @@ class Demo{
 		}
 		return true;
 	}
+	
+	//Genarate Registartion number
+	public static String generateRegNo(int batchNo, int mode){
+		int count = 0;
+		for(int i = 0; i < regNoArray.length; i++){
+			if(regNoArray[i].contains(String.valueOf(batchNo))){
+				count++;
+			}
+		}
+		
+		String prefix = "";
+		if(mode == 1){
+			prefix = "PR";
+		}else if(mode == 0){
+			prefix = "OR";
+		}
+		
+		String regNo = prefix + "24" + batchNo + String.format("%03d",count + 1);
+		return regNo;
+	}
 }
