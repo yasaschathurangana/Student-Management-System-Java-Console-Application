@@ -357,4 +357,14 @@ class Demo{
 		}
 		return false;
 	}
+	
+	//check nic
+	public static boolean checkNIC(String nic){
+		for(int i = 0; i < nicArray.length; i++){
+			if(nicArray[i].equals(nic)){
+				return false;
+			}
+		}
+		return true;
+	}
 }
