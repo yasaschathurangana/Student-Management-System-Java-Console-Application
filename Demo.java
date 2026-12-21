@@ -530,4 +530,47 @@ class Demo{
 			homePage();	
 		}
 	}
+	
+	//Print student profile
+	public static void printStudentFullDeatils(int index, String regNo){
+		int prfMarks = prfArray[index];
+		int dbmsMarks = dbmsArray[index];
+		
+		String prfDisplay = "";
+		String dbmsDisplay = "";
+		
+		double prfGPA = 0.00;
+		double dbmsGPA = 0.00;
+		
+		if(prfMarks == -1){
+			prfDisplay = "Absent";
+			prfGPA = 0.00;
+		}else if(prfMarks == -2){
+			prfDisplay = "Not conducted";
+			prfGPA = 0.00;
+		}else{
+			prfDisplay = String.valueOf(prfMarks);
+			prfGPA = getGPA(prfMarks);
+		}
+		
+		if(dbmsMarks == -1){
+			dbmsDisplay = "Absent";
+			dbmsGPA = 0.00;
+		}else if(dbmsMarks == -2){
+			dbmsDisplay = "Not conducted";
+			dbmsGPA = 0.00;
+		}else{
+			dbmsDisplay = String.valueOf(dbmsMarks);
+			dbmsGPA = getGPA(dbmsMarks);
+		}
+		
+		double studentGPA = (prfGPA + dbmsGPA) / 2;
+		
+		System.out.println("\nRegistration no		: "+regNo);
+		System.out.println("Student name		: "+nameArray[index]);
+		System.out.println("Student NIC		: "+nicArray[index]);
+		System.out.println("Student PRF Marks	: "+prfDisplay);
+		System.out.println("Student DBMS Marks	: "+dbmsDisplay);
+		System.out.println("Student GPA		: "+studentGPA);
+	}
 }
