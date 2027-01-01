@@ -677,4 +677,41 @@ class Demo{
 		prfArray = tempPrfArray;
 		dbmsArray = tempDbmsArray;
 	}
+	
+	// Batch Management
+    public static void batchManagement() {
+		
+		Scanner input = new Scanner(System.in);
+		
+        System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tBatch Management\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.println("[1] Add Batch");
+        System.out.println("\n[2] Update Batch");
+        System.out.println("\n[3] View Batches");
+        System.out.println("\n[4] Exit");
+        
+        System.out.print("\nEnter an option to continue > ");
+        int option = input.nextInt();
+        
+        switch (option) {
+			case 1:
+				clearConsole();
+				addBatch();
+				break;
+			case 2:
+				clearConsole();
+				updateBatch();
+				break;
+			case 3:
+				clearConsole();
+				viewBatches();
+				break;
+			case 4:
+				clearConsole();
+				exit();
+				break;
+		}
+    }
 }
