@@ -714,4 +714,38 @@ class Demo{
 				break;
 		}
     }
+    
+    //add batch
+    public static void addBatch(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tAdd Batch\t\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.print("Enter Batch Number : ");
+        int batchNo = input.nextInt();
+        
+        if(checkBatch(batchNo)){
+			System.out.println("\nBatch is already added to the system.\n");
+		}else{
+			extendBatchArray();
+			
+			batchNameArray[batchNameArray.length - 1] = batchNo;
+			batchStatusArray[batchStatusArray.length - 1] = ENROLLMENTOPEN;
+			
+			System.out.println("\nBatch was successfully added to the system.\n");
+		}
+		
+		System.out.print("Do you want to add another batch to the system (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			addBatch();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
