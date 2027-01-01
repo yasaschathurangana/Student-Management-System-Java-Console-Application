@@ -1035,4 +1035,62 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//decleared arrays
+	public static String[] sortRegNo;
+	public static String[] sortNIC;
+	public static String[] sortNames;
+	public static int[]    sortPRF;
+	public static int[]    sortDBMS;
+	
+	//Sort arrays
+	public static void sortByName() {
+		int len = regNoArray.length;
+		
+		sortRegNo = new String[len];
+		sortNIC = new String[len];
+		sortNames = new String[len];
+		sortPRF = new int[len];
+		sortDBMS = new int[len];
+		
+		for (int i = 0; i < len; i++) {
+			sortRegNo[i] = regNoArray[i];
+			sortNIC[i] = nicArray[i];
+			sortNames[i] = nameArray[i];
+			sortPRF[i] = prfArray[i];
+			sortDBMS[i] = dbmsArray[i];
+		}
+		
+		for (int i = len - 1; i > 0; i--) {
+			for (int j = 0; j < i; j++) {
+				if (sortNames[j].compareTo(sortNames[j + 1]) > 0) {
+					
+					String tmp = "";
+					
+					tmp = sortNames[j]; sortNames[j] = sortNames[j+1]; sortNames[j+1] = tmp;
+					tmp = sortRegNo[j]; sortRegNo[j] = sortRegNo[j+1]; sortRegNo[j+1] = tmp;
+					tmp = sortNIC[j]; sortNIC[j] = sortNIC[j+1]; sortNIC[j+1] = tmp;
+					
+					int t = 0;
+					
+					t = sortPRF[j];  sortPRF[j]  = sortPRF[j+1];  sortPRF[j+1]  = t;
+					t = sortDBMS[j]; sortDBMS[j] = sortDBMS[j+1]; sortDBMS[j+1] = t;
+				}
+			}
+		}
+	}
+	
+	//Marks Values
+	public static String formatMarks(int marks) {
+		if (marks == -1) return "Absent";
+		if (marks == -2) return "Not Conducted";
+		return String.valueOf(marks);
+	}
+	
+	//Calculate GPA From prf and dbms
+	public static double calcStudentGPA(int prfMarks, int dbmsMarks) {
+		double prfGPA = (prfMarks >= 0) ? getGPA(prfMarks) : 0.00;
+		double dbmsGPA = (dbmsMarks >= 0) ? getGPA(dbmsMarks) : 0.00;
+		return (prfGPA + dbmsGPA) / 2.0;
+	}
 }
