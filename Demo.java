@@ -864,4 +864,19 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//get student count for batch
+	public static int getStudentCount(int batchNo){
+		int count = 0;
+		for(int i = 0; i < regNoArray.length; i++){
+			if(regNoArray[i] == null){
+				continue;
+			}
+			
+			if(regNoArray[i].contains(String.valueOf(batchNo))){
+				count++;
+			}
+		}
+		return count;
+	}
 }
