@@ -1093,4 +1093,40 @@ class Demo{
 		double dbmsGPA = (dbmsMarks >= 0) ? getGPA(dbmsMarks) : 0.00;
 		return (prfGPA + dbmsGPA) / 2.0;
 	}
+	
+	// Report Generator
+    public static void reportGenerator() {
+		
+		Scanner input = new Scanner(System.in);
+        
+        System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tReport Generator\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.println("[1] Student Registration Report\n");
+        System.out.println("[2] Batch-wise Student Report\n");
+        System.out.println("[3] Industry Training Eligibility Report\n");
+        System.out.println("[4] Exit\n\n");
+        
+        System.out.print("Enter an option to continue > ");
+        int option = input.nextInt();
+        
+        switch(option){
+			case 1:
+				clearConsole();
+				studentRegReport();
+				break;
+			case 2:
+				clearConsole();
+				batchWiseReport();
+				break;
+			case 3:
+				clearConsole();
+				industryReport();
+				break;
+			case 4:
+				exit();
+				break;
+		}
+    }
 }
