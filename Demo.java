@@ -604,4 +604,44 @@ class Demo{
 			return 0.00;
 		}
 	}
+	
+	//Delete Student Profile
+    public static void deleteStudentProfile(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-----------------------------------------------------------------");
+		System.out.println("|\t\t\tDelete Student Profile\t\t\t|");
+		System.out.println("-----------------------------------------------------------------\n");
+		
+		System.out.print("Enter Student Registration No: ");
+		String regNo = input.next();
+		
+		int index = searchRegNo(regNo);
+		
+		if(index == -1){
+			System.out.println("\n\tThis student does not exist in the system.");
+		}else{
+			printStudentFullDeatils(index, regNo);
+			
+			System.out.print("\nDo you want do delete this student profile (Y/N): ");
+			char c = input.next().charAt(0);
+			if(c == 'Y' || c == 'y'){
+				
+				shrinkArray(index);
+				
+				System.out.println("\n\tStudent was successfully deleted from the System.");
+			}
+		}
+		
+		System.out.print("\nDo you want to delete another student profile (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			deleteStudentProfile();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();	
+		}
+	}
 }
