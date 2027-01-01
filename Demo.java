@@ -573,4 +573,35 @@ class Demo{
 		System.out.println("Student DBMS Marks	: "+dbmsDisplay);
 		System.out.println("Student GPA		: "+studentGPA);
 	}
+	
+	//get GPA value from marks
+	public static double getGPA(int marks){
+		if(marks >= 90){
+			return 4.25;
+		}else if(marks >= 80){
+			return 4.00;
+		}else if(marks >= 75){
+			return 3.70;
+		}else if(marks >= 70){
+			return 3.30;
+		}else if(marks >= 65){
+			return 3.00;
+		}else if(marks >= 60){
+			return 2.70;
+		}else if(marks >= 55){
+			return 2.30;
+		}else if(marks >= 50){
+			return 2.00;
+		}else if(marks >= 45){
+			return 1.70;
+		}else if(marks >= 40){
+			return 1.30;
+		}else if(marks >= 30){
+			return 1.00;
+		}else if(marks >= 20){
+			return 0.70;
+		}else{
+			return 0.00;
+		}
+	}
 }
