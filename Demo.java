@@ -1158,4 +1158,55 @@ class Demo{
 			exit();
 		}
 	}
+	
+	//Batch-wise Student Report
+    public static void batchWiseReport(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tBatch-wise Student Report\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.println("[1] 105 Batch\n");
+        System.out.println("[2] 106 Batch\n");
+        System.out.println("[3] 107 Batch\n");
+        System.out.println("[4] 108 Batch\n");
+        System.out.println("[5] 109 Batch\n");
+        System.out.println("[6] 110 Batch\n");
+        System.out.println("[7] Exit\n");
+        
+        System.out.print("Enter an option to continue > ");
+        int option = input.nextInt();
+        
+        switch(option){
+			case 1:
+				clearConsole();
+				batch105();
+				break;
+			case 2:
+				clearConsole();
+				batch106();
+				break;
+			case 3:
+				clearConsole();
+				batch107();
+				break;
+			case 4:
+				clearConsole();
+				batch108();
+				break;
+			case 5:
+				clearConsole();
+				batch109();
+				break;
+			case 6:
+				clearConsole();
+				batch110();
+				break;
+			case 7:	
+				exit();
+				break;
+		}
+	}
 }
