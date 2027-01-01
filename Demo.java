@@ -644,4 +644,37 @@ class Demo{
 			homePage();	
 		}
 	}
+	
+	//shrink array
+	public static void shrinkArray(int index) {
+		String[] tempRegNoArray = new String[regNoArray.length - 1];
+		String[] tempNicArray = new String[nicArray.length - 1];
+		String[] tempNameArray = new String[nameArray.length - 1];
+		int[] tempPrfArray = new int[prfArray.length - 1];
+		int[] tempDbmsArray  = new int[dbmsArray.length - 1];
+		
+		// Copy everything before the deleted index
+		for (int i = 0; i < index; i++) {
+			tempRegNoArray[i] = regNoArray[i];
+			tempNicArray[i] = nicArray[i];
+			tempNameArray[i] = nameArray[i];
+			tempPrfArray[i] = prfArray[i];
+			tempDbmsArray[i] = dbmsArray[i];
+		}
+		
+		// Copy everything after the deleted index (shift left by 1)
+		for (int i = index + 1; i < regNoArray.length; i++) {
+			tempRegNoArray[i - 1] = regNoArray[i];
+			tempNicArray[i - 1] = nicArray[i];
+			tempNameArray[i - 1] = nameArray[i];
+			tempPrfArray[i - 1] = prfArray[i];
+			tempDbmsArray[i - 1] = dbmsArray[i];
+		}
+		
+		regNoArray = tempRegNoArray;
+		nicArray = tempNicArray;
+		nameArray = tempNameArray;
+		prfArray = tempPrfArray;
+		dbmsArray = tempDbmsArray;
+	}
 }
