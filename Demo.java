@@ -772,4 +772,51 @@ class Demo{
         batchNameArray   = tempBatchNameArray;
         batchStatusArray = tempBatchStatusArray;
     }
+    
+    //update batch
+    public static void updateBatch(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tUpdate Batch\t\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.print("Enter Batch Number : ");
+        int batchNo = input.nextInt();
+        
+        int index = searchBatch(batchNo);
+        
+        if(index == -1){
+			System.out.println("\nThis batch does not exist in the system");
+		}else{
+			if(batchStatusArray[index] == ENROLLMENTOPEN){
+				System.out.println("Current Status : ENROLLMENTOPEN");
+				
+				System.out.print("\nDo you want to change the batch status to ENROLLMENT CLOSED (Y/N) ? ");
+				char c = input.next().charAt(0);
+				if(c == 'Y' || c == 'y'){
+					batchStatusArray[index] = 0;
+				}
+				System.out.println("\n\tBatch Status Updated successfully...");
+			}else{
+				System.out.println("Current Status : ENROLLMENTCLOSED");
+				System.out.print("\nDo you want to change the batch status to ENROLLMENT OPEN (Y/N) ? ");
+				char c = input.next().charAt(0);
+				if(c == 'Y' || c == 'y'){
+					batchStatusArray[index] = 1;
+				}
+				System.out.println("\n\tBatch Status Updated successfully...");
+			}
+		}
+		System.out.print("\nDo you want to update another batch details (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			updateBatch();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
