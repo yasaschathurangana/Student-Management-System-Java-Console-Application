@@ -909,4 +909,130 @@ class Demo{
 				break;
 		}
     }
+    
+    //PRF marks update
+    public static void updatePRFMarks(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tPRF Marks Update\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.print("Enter Student Registration No: ");
+        String regNo = input.next();
+        
+        int index = searchRegNo(regNo);
+        
+        if(index == -1){
+			System.out.println("\n\tThis Student does not exist in the system");	
+		}else{
+			System.out.println("\n\tRegistration no		: "+regNo);
+			System.out.println("\tStudent name		: "+nameArray[index]);
+			System.out.println("\tStudent nic		: "+nicArray[index]);
+			
+			int currentPRF = prfArray[index];
+			boolean updatePRF = false;
+			
+			if(currentPRF >= 0){
+				System.out.println("\nThis student has already complete the PRF module");
+				System.out.print("\tPRF Marks : "+currentPRF);
+				System.out.println();
+				System.out.print("\nDo you want to update this student's PRF marks ? ");
+				char c = input.next().charAt(0);
+				if(c == 'Y' || c == 'y'){
+					updatePRF = true;
+				}
+			}else if(currentPRF == -1){
+				System.out.println("\nThis Student was absent from the exam. You can update the marks if they participate in it..");
+				updatePRF = true;
+			}else if(currentPRF == -2){
+				updatePRF = true;
+			}
+			
+			int newPRFMarks = 0;
+			if(updatePRF) {
+				do {
+					System.out.print("\tEnter PRF Marks : ");
+					newPRFMarks = input.nextInt();
+				} while (newPRFMarks != -1 && (newPRFMarks < 0 || newPRFMarks > 100));
+				
+				prfArray[index] = newPRFMarks;
+				System.out.println("\n\tThis student PRF Marks updated successfully...");
+			}
+		}
+		
+		System.out.print("\nDo you want to update another another student PRF marks (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			updatePRFMarks();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
+	
+	//DBMS marks update
+    public static void updateDBMSMarks(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tDBMS Marks Update\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        
+        System.out.print("Enter Student Registration No: ");
+        String regNo = input.next();
+        
+        int index = searchRegNo(regNo);
+        
+        if(index == -1){
+			System.out.println("\n\tThis Student does not exist in the system");	
+		}else{
+			System.out.println("\n\tRegistration no		: "+regNo);
+			System.out.println("\tStudent name		: "+nameArray[index]);
+			System.out.println("\tStudent nic		: "+nicArray[index]);
+			
+			int currentDBMS = dbmsArray[index];
+			boolean updateDBMS = false;
+			
+			if(currentDBMS >= 0){
+				System.out.println("\nThis student has already complete the DBMS module");
+				System.out.print("\tDBMS Marks : "+currentDBMS);
+				System.out.println();
+				System.out.print("\nDo you want to update this student's DBMS marks ? ");
+				char c = input.next().charAt(0);
+				if(c == 'Y' || c == 'y'){
+					updateDBMS = true;
+				}
+			}else if(currentDBMS == -1){
+				System.out.println("\nThis Student was absent from the exam. You can update the marks if they participate in it..");
+				updateDBMS = true;
+			}else if(currentDBMS == -2){
+				updateDBMS = true;
+			}
+			
+			int newDBMSMarks = 0;
+			if(updateDBMS) {
+				do {
+					System.out.print("\tEnter DBMS Marks : ");
+					newDBMSMarks = input.nextInt();
+				} while (newDBMSMarks != -1 && (newDBMSMarks < 0 || newDBMSMarks > 100));
+				
+				dbmsArray[index] = newDBMSMarks;
+				System.out.println("\n\tThis student DBMS Marks updated successfully...");
+			}
+		}
+		
+		System.out.print("\nDo you want to update another another student DBMS marks (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			updateDBMSMarks();
+		}else if(c == 'N' || c == 'n'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
