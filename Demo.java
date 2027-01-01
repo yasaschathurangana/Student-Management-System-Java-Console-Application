@@ -829,4 +829,39 @@ class Demo{
         }
         return -1;
 	}
+	
+	//view batches
+    public static void viewBatches(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tView Batches\t\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n\n");
+        
+        System.out.println("---------------------------------------------------------------------");
+        System.out.printf ("%-10s %-15s %-20s %-35s\n","No","Batch No","Student Count","Status");
+        System.out.println("---------------------------------------------------------------------");
+        
+        for(int i = 0; i < batchStatusArray.length; i++){
+			String status = "";
+			if(batchStatusArray[i] == ENROLLMENTOPEN){
+				status = "ENROLLMENT OPEN";
+			}else if(batchStatusArray[i] == ENROLLMENTCLOSED){
+				status = "ENROLLMENT CLOSED";
+			}
+			
+			int studentCount = getStudentCount(batchNameArray[i]);
+			
+			System.out.printf("%-10d %-15d %-20s %-35s\n", (i + 1), batchNameArray[i], studentCount, status);
+			System.out.println("---------------------------------------------------------------------");
+		}
+		
+		System.out.print("\nDo you want to go to the home page (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}
+	}
 }
