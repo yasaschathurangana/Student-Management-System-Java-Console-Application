@@ -879,4 +879,34 @@ class Demo{
 		}
 		return count;
 	}
+	
+	// Grade Management
+    public static void gradeManagement() {
+		
+		Scanner input = new Scanner(System.in);
+		
+        System.out.println("-------------------------------------------------------------------------");
+        System.out.println("|\t\t\t\tGrade Management\t\t\t|");
+        System.out.println("-------------------------------------------------------------------------\n");
+        System.out.println("[1] PRF Marks Update");
+        System.out.println("\n[2] DBMS Marks Update ");
+        System.out.println("\n[3] Exit");
+        
+        System.out.print("\nEnter Option to contine > ");
+        int option = input.nextInt();
+        
+        switch(option){
+			case 1:
+				clearConsole();
+				updatePRFMarks();
+				break;
+			case 2:
+				clearConsole();
+				updateDBMSMarks();
+				break;
+			case 3:
+				exit();
+				break;
+		}
+    }
 }
