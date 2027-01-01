@@ -748,4 +748,28 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//Check batch Status to add Batch
+	public static boolean checkBatch(int batchNo){
+		for(int i = 0; i < batchNameArray.length; i++){
+			if(batchNameArray[i] == batchNo){
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	//extend batch array by 1
+	public static void extendBatchArray(){
+		int[] tempBatchNameArray = new int[batchNameArray.length + 1];
+        int[] tempBatchStatusArray = new int[batchStatusArray.length + 1];
+        
+        for (int i = 0; i < batchNameArray.length; i++) {
+			tempBatchNameArray[i] = batchNameArray[i];
+            tempBatchStatusArray[i] = batchStatusArray[i];
+        }
+        
+        batchNameArray   = tempBatchNameArray;
+        batchStatusArray = tempBatchStatusArray;
+    }
 }
