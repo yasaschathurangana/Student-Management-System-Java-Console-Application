@@ -1424,4 +1424,38 @@ class Demo{
 			exit();
 		}
 	}
+	
+	//Industry Training Eligibility Report
+    public static void industryReport(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\tIndustry Training Eligibility Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		sortByName();
+		
+		int count = 1;
+		for(int i = 0; i < regNoArray.length; i++) {
+			double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+			if(sortPRF[i] > 50 && sortDBMS[i] > 50 && gpa > 3.25) {
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
 }
