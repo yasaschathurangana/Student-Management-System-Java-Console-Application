@@ -1209,4 +1209,219 @@ class Demo{
 				break;
 		}
 	}
+	
+	//Batch 105
+	public static void batch105() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 105 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(105);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
+	
+	
+	//Batch 106
+	public static void batch106() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 106 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(106);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
+	
+	
+	//Batch 107
+	public static void batch107() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 107 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(107);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
+	
+	
+	//Batch 108
+	public static void batch108() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 108 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(108);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
+	
+	
+	//Batch 109
+	public static void batch109() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 109 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(109);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
+	
+	
+	//Batch 110
+	public static void batch110() {
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\t 110 Batch Student Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		String batch = String.valueOf(110);
+		
+		sortByName();
+		int count = 1;
+		for(int i = 0; i < sortRegNo.length; i++) {
+			if(sortRegNo[i].contains(batch)) {
+				double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+				System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", count, sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+				count++;
+			}
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
 }
