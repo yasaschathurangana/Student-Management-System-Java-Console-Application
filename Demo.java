@@ -819,4 +819,14 @@ class Demo{
 			homePage();
 		}
 	}
+	
+	//search batch exist
+	public static int searchBatch(int batchNo){
+		for (int i = 0; i < batchNameArray.length; i++){
+            if (batchNameArray[i] == batchNo){
+                return i;
+            }
+        }
+        return -1;
+	}
 }
