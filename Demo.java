@@ -1129,4 +1129,33 @@ class Demo{
 				break;
 		}
     }
+    
+    //Student Registration Report
+    public static void studentRegReport(){
+		
+		Scanner input = new Scanner(System.in);
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.println("\t\t\t\t\tStudent Registration Report");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------\n\n");
+		
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		System.out.printf ("%-5s %-20s %-30s %-18s %-15s %-15s %-8s \n", "No", "Registration No", "Student Name", "NIC", "PRF Marks", "DBMS Marks", "GPA");
+		System.out.println("---------------------------------------------------------------------------------------------------------------------------------------");
+		
+		sortByName();
+		for(int i = 0; i < regNoArray.length; i++) {
+			double gpa = calcStudentGPA(sortPRF[i], sortDBMS[i]);
+			System.out.printf ("%-5d %-20s %-30s %-18s %-15d %-15d %-8.2f \n", (i + 1), sortRegNo[i], sortNames[i], sortNIC[i], sortPRF[i], sortDBMS[i], gpa);
+		}
+		
+		System.out.print("\nDo you want to got to homepage (Y/N): ");
+		char c = input.next().charAt(0);
+		if(c == 'Y' || c == 'y'){
+			clearConsole();
+			homePage();
+		}else{
+			exit();
+		}
+	}
 }
